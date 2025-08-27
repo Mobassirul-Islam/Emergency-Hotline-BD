@@ -10,31 +10,35 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
     <!-- Header starts -->
-    <header>
+    <header class="mt-6">
         <!-- Navbar section -->
-        <nav class="max-w-6xl my-0 mx-auto">
-            <div class="flex items-center gap-1.5">
-                <img class="w-11" src="./styles/assets/logo.png" alt="Logo">
-                <h3>Emergency <br> Hotline</h3>
-            </div>
-            <div>
-                <div>
-                    <p>0</p>
-                    <img src="" alt="">
+        <nav class="max-w-6xl my-0 mx-auto mb-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-1.5">
+                    <img class="w-1/5" src="./styles/assets/logo.png" alt="Logo">
+                    <h3 class="font-sans text-[#006747] font-bold text-3xl">Emergency <br> Hotline</h3>
                 </div>
-                <div></div>
-                <div></div>
+                <div class="flex items-center gap-5">
+                    <div class="flex items-center bg-[#41FF6B1A] py-3 px-8 gap-2 rounded-[50px]">
+                        <p>0</p>
+                        <img class="w-8" src="./styles/assets/heart.png" alt="">
+                    </div>
+                    <div class="flex items-center bg-[#41FF6B1A] py-3 px-8 gap-2 rounded-[50px]">
+                        <p>100</p>
+                        <img class="w-8" src="./styles/assets/coin.png" alt="">
+                    </div>
+                    <div class="bg-[#00A63E] py-3 px-8 gap-2 rounded-[50px] text-white">
+                        <p>2 Copy</p>
+                    </div>
+                </div>
             </div>
         </nav>
+
+        
     </header>
     <!-- Header ends -->
 
