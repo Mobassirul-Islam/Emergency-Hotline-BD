@@ -38,7 +38,7 @@ cardContainer.addEventListener("click", function (event) {
 			callCredit -= 20;
 			document.getElementById("call-credit").innerText = callCredit;
 
-            // Call history list
+			// Call history list
 
 			const callHistory = document.getElementById("call-history-container");
 
@@ -60,27 +60,26 @@ cardContainer.addEventListener("click", function (event) {
 				"text-[#5C5C5C] font-normal font-sans text-base";
 			innerChildDiv1Number.innerText = serviceNumber;
 
-            // get the exact time
-            const now = new Date();
+			// get the exact time
+			const now = new Date();
 
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            let seconds = now.getSeconds();
+			let hours = now.getHours();
+			let minutes = now.getMinutes();
+			let seconds = now.getSeconds();
 
-            const format = hours >= 12? "PM": "AM";
+			const format = hours >= 12 ? "PM" : "AM";
 
-            hours = hours % 12;
-            hours = hours? hours : 12;
-            
-            const strHours = String(hours).padStart(2, "0");
-            const strMinutes = String(minutes).padStart(2, "0");
-            const strSeconds = String(seconds).padStart(2, "0");
-            // get time end
+			hours = hours % 12;
+			hours = hours ? hours : 12;
+
+			const strHours = String(hours).padStart(2, "0");
+			const strMinutes = String(minutes).padStart(2, "0");
+			const strSeconds = String(seconds).padStart(2, "0");
+			// get time end
 
 			const innerChildP2 = document.createElement("p");
 			innerChildP2.classList = "text-[#111111] font-normal font-sans text-base";
-            innerChildP2.innerText = 
-            `${strHours}:${strMinutes}:${strSeconds} ${format}`
+			innerChildP2.innerText = `${strHours}:${strMinutes}:${strSeconds} ${format}`;
 
 			callHistory.appendChild(parentDiv);
 			parentDiv.appendChild(childDiv);
@@ -91,12 +90,36 @@ cardContainer.addEventListener("click", function (event) {
 		}
 	}
 
-    // Clear btn functionalities
+	// Clear btn functionalities
 
-    if(event.target.classList.contains("clr-btn")){
-        const callHistory = document.getElementById("call-history-container");
-        for (let i = callHistory.children.length - 1; i > 0; i--) {
-            callHistory.removeChild(callHistory.children[i]);
-        }
-    }
+	if (event.target.classList.contains("clr-btn")) {
+		const callHistory = document.getElementById("call-history-container");
+		for (let i = callHistory.children.length - 1; i > 0; i--) {
+			callHistory.removeChild(callHistory.children[i]);
+		}
+	}
+
+	// copy btn functionalities
+
+	if (
+		event.target.classList.contains("fa-copy") ||
+		event.target.classList.contains("copy-btn")
+	) {
+		const serviceInfo = event.target.closest("#service-info-card");
+		const textToCopy = serviceInfo.querySelector("#service-number").innerText;
+
+		navigator.clipboard
+			.writeText(textToCopy)
+			.then(() => {
+				alert("Copied Successfully! " + textToCopy);
+			})
+			.catch((err) => {
+				console.error("Failed to copy", err);
+			});
+
+		// increase the copy count
+		let copyCount = parseInt(document.getElementById("copy-count").innerText);
+        copyCount++;
+        document.getElementById("copy-count").innerText = copyCount;
+	}
 });
